@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { signIn, signOut } from "@/src/lib/auth/sign-in-out";
 import { Button } from "@/src/components/ui/button";
@@ -125,6 +126,11 @@ export default function AuthForm({ serverUser }: AuthFormProps) {
             <Button type="submit" disabled={loading}>
               {loading ? "Signing In..." : "Sign In"}
             </Button>
+          </div>
+          <div className="col-span-4 flex justify-center">
+            <Link href="/auth/forgot-password" className="text-sm hover:text-primary">
+              Forgot password?
+            </Link>
           </div>
         </form>
       )}
