@@ -22,7 +22,7 @@ export default function WorkRequestAccordion({
 
   return (
     <div className="bg-background border-foreground border-2 p-4 rounded-lg mb-4 text-foreground flex justify-between items-start text-left">
-      <div className="flex flex-col w-full">
+      <div className="flex min-w-0 flex-col w-full">
         <div className="flex justify-between items-center">
           <Link href={`/client/requests/${request.id}`} className="hover:underline">
             <h2 className="text-xl font-bold">{request.title}</h2>
@@ -41,26 +41,29 @@ export default function WorkRequestAccordion({
             </span>
           </button>
         </div>
+        {/* animating the grid row fits any content height, so long descriptions aren't cut off */}
         <div
-          className={`overflow-hidden transition-all duration-300 ease-in-out ${
-            isOpen ? "max-h-25 opacity-100" : "max-h-0 opacity-0"
+          className={`grid transition-all duration-300 ease-in-out ${
+            isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
           }`}
         >
-          <p className="mt-2 text-primary">{request.description}</p>
+          <div className="min-w-0 overflow-hidden">
+            <p className="mt-2 wrap-break-word text-primary">{request.description}</p>
 
-          <p className="mt-2">
-            Status: <span className="text-success">{requestStatusLabel(request.status)}</span>
-          </p>
-
-          <div>
-            <p>
-              Submitted at:{" "}
-              {new Date(request.submittedAt).toLocaleDateString("en-us", {
-                year: "numeric",
-                month: "short",
-                day: "numeric",
-              })}
+            <p className="mt-2">
+              Status: <span className="text-success">{requestStatusLabel(request.status)}</span>
             </p>
+
+            <div>
+              <p>
+                Submitted at:{" "}
+                {new Date(request.submittedAt).toLocaleDateString("en-us", {
+                  year: "numeric",
+                  month: "short",
+                  day: "numeric",
+                })}
+              </p>
+            </div>
           </div>
         </div>
       </div>

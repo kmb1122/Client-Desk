@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 import { EmptyState } from "@/src/components/ui/empty-state";
+import { ErrorMessage } from "@/src/components/ui/error-message";
 import WorkRequestButton from "@/src/app/client/components/work-request-button";
 import { requireClientId } from "@/src/lib/access-checks/require-client-id";
 import { getClientWorkRequests } from "@/src/lib/data/get-client-work-requests";
@@ -37,11 +38,14 @@ export default async function Page() {
     console.error("Failed to get client contact:", error);
   }
 
-  let workRequests: (WorkRequest & { id: string })[] = [];
+  // stays null if the requests couldn't be loaded
+  let workRequests: (WorkRequest & { id: string })[] | null = null;
   try {
     const result = await getClientWorkRequests(clientId);
     if (result.ok) {
-      workRequests = result.data;
+      workRequests = [...result.data].sort(
+        (a, b) => b.submittedAt.getTime() - a.submittedAt.getTime(),
+      );
     } else {
       console.error("Failed to get client work requests:", result.error);
     }
@@ -75,7 +79,9 @@ export default async function Page() {
 
       <WorkRequestButton />
 
-      {workRequests.length === 0 ? (
+      {workRequests === null ? (
+        <ErrorMessage message="We couldn't load your requests. Please refresh the page." />
+      ) : workRequests.length === 0 ? (
         <EmptyState
           title="No requests yet"
           message="Requests you submit will appear here."

@@ -8,36 +8,33 @@ import { TextArea } from "@/src/components/ui/text-area";
 
 interface WorkRequestProps {
   onClose: () => void;
+  onSubmitted: () => void;
 }
 
-export default function WorkRequest({ onClose }: WorkRequestProps) {
+export default function WorkRequest({ onClose, onSubmitted }: WorkRequestProps) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showConfirmation, setShowConfirmation] = useState(false);
-  const [pendingFormData, setPendingFormData] = useState<FormData | null>(null);
   const [error, setError] = useState("");
   const router = useRouter();
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  // the first submit asks for confirmation, the second one sends the request
+  const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const form = e.currentTarget;
-    const formData = new FormData(form);
+    if (!showConfirmation) {
+      setShowConfirmation(true);
+      return;
+    }
 
-    setPendingFormData(formData);
-    setShowConfirmation(true);
-  };
-
-  const handleConfirm = async () => {
-    if (!pendingFormData) return;
-
+    // read the form now, so edits made while confirming are included
+    const formData = new FormData(e.currentTarget);
     setIsSubmitting(true);
     setError("");
 
     try {
-      const response = await createWorkRequest(pendingFormData);
+      const response = await createWorkRequest(formData);
       if (response.ok) {
-        setPendingFormData(null);
-        setShowConfirmation(false);
         router.refresh();
+        onSubmitted();
       } else {
         setError(response.error);
       }
@@ -87,11 +84,7 @@ export default function WorkRequest({ onClose }: WorkRequestProps) {
               <Button type="button" onClick={() => setShowConfirmation(false)}>
                 Go Back
               </Button>
-              <Button
-                type="button"
-                onClick={handleConfirm}
-                disabled={isSubmitting}
-              >
+              <Button type="submit" disabled={isSubmitting}>
                 {isSubmitting ? "Submitting..." : "Confirm Submission"}
               </Button>
             </div>
