@@ -1,8 +1,12 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { requireDeveloperId } from "@/src/lib/access-checks/require-developer-id";
+import { ClientStatusBadge } from "@/src/app/developer/components/client-status-badge";
+import { Button } from "@/src/components/ui/button";
 import { Card } from "@/src/components/ui/card";
 import { EmptyState } from "@/src/components/ui/empty-state";
+import { PageContainer } from "@/src/components/ui/page-container";
+import { PageHeader } from "@/src/components/ui/page-header";
 import { getClientsForDeveloper } from "@/src/lib/data/get-clients-for-developer";
 
 export default async function Page() {
@@ -15,8 +19,15 @@ export default async function Page() {
   const clients = await getClientsForDeveloper(developerId);
 
   return (
-    <div className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-4 py-8">
-      <h1 className="text-2xl font-bold">Clients</h1>
+    <PageContainer>
+      <PageHeader
+        title="Clients"
+        aside={
+          <Button href="/developer/create-client-account">
+            Create Client Account
+          </Button>
+        }
+      />
       {clients.length === 0 ? (
         <EmptyState
           title="No clients yet"
@@ -29,17 +40,22 @@ export default async function Page() {
               <Link
                 href={`/developer/clients/${client.authUserId}`}
                 prefetch={false}
-                className="block rounded-xl hover:ring-2 hover:ring-primary"
+                className="block rounded-xl transition-shadow hover:ring-2 hover:ring-primary"
               >
                 <Card>
-                  <p className="font-medium">{client.name}</p>
-                  <p className="break-all text-sm text-muted">{client.email}</p>
+                  <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+                    <div className="min-w-0">
+                      <p className="font-medium wrap-anywhere">{client.name}</p>
+                      <p className="text-sm break-all text-muted">{client.email}</p>
+                    </div>
+                    <ClientStatusBadge status={client.status} />
+                  </div>
                 </Card>
               </Link>
             </li>
           ))}
         </ul>
       )}
-    </div>
+    </PageContainer>
   );
 }

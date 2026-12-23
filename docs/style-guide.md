@@ -175,6 +175,11 @@ Only if we have time at the end: live comments and the navbar notification count
 
 - **Font:** Roboto, loaded with `next/font`.
 - **Colors:** muted/pastel. Defined once as theme colors (`primary`, `surface`, etc.) and used as Tailwind classes like `bg-primary`. **No `#hex` codes in components.**
+  - `background` is the page, `surface` is cards and fields on top of it, `border` and `field-border` are their edges.
+  - `primary` is for main actions and links, with `on-primary` for text on it. `accent` (the logo's orange) only marks "you are here", such as the active nav link or a request's current step. Don't use it for text.
+  - `info`, `warning`, `progress`, `success`, and `error` are for statuses and messages.
+- **Shared pieces:** build pages from `PageContainer`, `PageHeader`, `Section`, and `Card`, and sign-in or registration pages from `AuthShell`. Show statuses with `RequestStatusBadge` or `ClientStatusBadge`, so each status always has the same color.
+- **Buttons:** one `primary` button per group. Use `variant="secondary"` for the rest, and `variant="danger"` to confirm a refusal.
 - **Corners:** rounded. `rounded-xl` for cards and modals, `rounded-lg` for buttons and inputs.
 - **Tailwind only:** no CSS files, no inline `style={{}}`.
 - **Empty states:** every list (clients, requests, comments) shows a friendly message when it's empty. Use the shared `EmptyState` component.

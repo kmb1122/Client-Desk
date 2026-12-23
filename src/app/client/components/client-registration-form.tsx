@@ -1,8 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import { AuthShell } from "@/src/components/auth/auth-shell";
 import { Button } from "@/src/components/ui/button";
 import { ErrorMessage } from "@/src/components/ui/error-message";
+import { SuccessMessage } from "@/src/components/ui/success-message";
 import { TextField } from "@/src/components/ui/text-field";
 import { completeClientRegistration } from "@/src/lib/actions/create-client-invitations";
 
@@ -51,43 +53,53 @@ export function ClientRegistrationForm({
   }
 
   return (
-    <main className="flex min-h-dvh items-center justify-center px-6 py-10">
-      <section className="w-full max-w-md rounded-xl border-2 border-foreground p-6">
-        <h1 className="mb-6 text-2xl font-bold">Client Registration</h1>
-        {success ? (
-          <div className="flex flex-col gap-5">
-            <p className="text-success">
-              Your account is ready. You can now sign in.
-            </p>
-            <Button href="/auth/login">Go to Login</Button>
+    <AuthShell
+      title="Client Registration"
+      description={
+        success ? undefined : "Choose a password to finish setting up your account."
+      }
+    >
+      {success ? (
+        <>
+          <SuccessMessage>
+            Your account is ready. You can now sign in.
+          </SuccessMessage>
+          <Button href="/auth/login" fullWidth>
+            Go to Sign In
+          </Button>
+        </>
+      ) : (
+        <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+          <div className="flex flex-col gap-1.5">
+            <label htmlFor="client-name" className="text-sm font-medium">
+              Full Name
+            </label>
+            <input id="client-name" value={name} readOnly className="w-full" />
           </div>
-        ) : (
-          <form onSubmit={handleSubmit} className="flex flex-col gap-5">
-            <div className="flex flex-col gap-1">
-              <label htmlFor="client-name" className="text-sm font-medium">
-                Full Name
-              </label>
-              <input id="client-name" value={name} readOnly />
-            </div>
-            <div className="flex flex-col gap-1">
-              <label htmlFor="client-email" className="text-sm font-medium">
-                Email Address
-              </label>
-              <input id="client-email" type="email" value={email} readOnly />
-            </div>
-            <TextField
-              label="Create Password"
-              name="password"
-              type="password"
-              required
+          <div className="flex flex-col gap-1.5">
+            <label htmlFor="client-email" className="text-sm font-medium">
+              Email Address
+            </label>
+            <input
+              id="client-email"
+              type="email"
+              value={email}
+              readOnly
+              className="w-full"
             />
-            <ErrorMessage message={error} />
-            <Button type="submit" disabled={loading}>
-              {loading ? "Registering..." : "Create Account"}
-            </Button>
-          </form>
-        )}
-      </section>
-    </main>
+          </div>
+          <TextField
+            label="Create Password"
+            name="password"
+            type="password"
+            required
+          />
+          <ErrorMessage message={error} />
+          <Button type="submit" fullWidth disabled={loading}>
+            {loading ? "Registering..." : "Create Account"}
+          </Button>
+        </form>
+      )}
+    </AuthShell>
   );
 }

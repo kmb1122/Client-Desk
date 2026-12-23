@@ -3,6 +3,7 @@ import { CommentForm } from "@/src/components/features/comment-form";
 import { Card } from "@/src/components/ui/card";
 import { EmptyState } from "@/src/components/ui/empty-state";
 import { ErrorMessage } from "@/src/components/ui/error-message";
+import { Section } from "@/src/components/ui/section";
 import { CldImage } from "next-cloudinary";
 
 interface RequestCommentsProps {
@@ -13,8 +14,7 @@ export async function RequestComments({ workRequestId }: RequestCommentsProps) {
   const result = await getCommentsForRequest(workRequestId);
 
   return (
-    <section aria-label="Comments" className="flex flex-col gap-3">
-      <h2 className="text-xl font-bold">Comments</h2>
+    <Section title="Comments">
       {!result.ok ? (
         <ErrorMessage message="We couldn't load the comments. Please refresh the page." />
       ) : result.data.length === 0 ? (
@@ -29,7 +29,7 @@ export async function RequestComments({ workRequestId }: RequestCommentsProps) {
               <Card>
                 <div className="flex flex-col gap-2">
                   <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-                    <p className="font-medium">{comment.authorName}</p>
+                    <p className="font-medium wrap-anywhere">{comment.authorName}</p>
                     <p className="text-sm text-muted">
                       {comment.createdAt.toLocaleString()}
                     </p>
@@ -42,7 +42,7 @@ export async function RequestComments({ workRequestId }: RequestCommentsProps) {
                       href={comment.image.secureUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="block w-fit"
+                      className="block w-fit rounded-lg"
                     >
                       <CldImage
                         src={comment.image.publicId}
@@ -65,7 +65,9 @@ export async function RequestComments({ workRequestId }: RequestCommentsProps) {
           ))}
         </ul>
       )}
-      <CommentForm workRequestId={workRequestId} />
-    </section>
+      <Card>
+        <CommentForm workRequestId={workRequestId} />
+      </Card>
+    </Section>
   );
 }

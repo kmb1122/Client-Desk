@@ -36,7 +36,7 @@ export function SignOutButton() {
 
   return (
     <>
-      <Button type="button" onClick={handleSignOut} disabled={loading}>
+      <Button variant="secondary" onClick={handleSignOut} disabled={loading}>
         {loading ? "Signing Out..." : "Sign Out"}
       </Button>
       {error && <ErrorMessage message={error} />}

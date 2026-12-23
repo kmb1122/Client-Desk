@@ -1,12 +1,17 @@
-import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
+import { ClientStatusBadge } from "@/src/app/developer/components/client-status-badge";
+import { BackLink } from "@/src/components/ui/back-link";
 import { Card } from "@/src/components/ui/card";
+import { Detail, DetailList } from "@/src/components/ui/detail-list";
 import { requireDeveloperId } from "@/src/lib/access-checks/require-developer-id";
 import { getClientForDeveloper } from "@/src/lib/data/get-client-for-developer";
 import { getClientRequestsForDeveloper as getClientRequestsForDeveloper } from "@/src/lib/data/get-client-requests-for-developer";
 import { RequestCard } from "@/src/components/features/request-card";
 import { EmptyState } from "@/src/components/ui/empty-state";
 import { ErrorMessage } from "@/src/components/ui/error-message";
+import { PageContainer } from "@/src/components/ui/page-container";
+import { PageHeader } from "@/src/components/ui/page-header";
+import { Section } from "@/src/components/ui/section";
 
 export default async function Page({
   params,
@@ -32,27 +37,21 @@ export default async function Page({
     : [];
 
   return (
-    <div className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-4 py-8">
-      <Link
-        href="/developer/clients"
-        prefetch={false}
-        className="w-fit text-sm hover:text-primary"
-      >
-        ← Back to clients
-      </Link>
-      <h1 className="text-2xl font-bold">{client.name}</h1>
+    <PageContainer>
+      <div className="flex flex-col gap-4">
+        <BackLink href="/developer/clients">Back to clients</BackLink>
+        <PageHeader
+          title={client.name}
+          aside={<ClientStatusBadge status={client.status} />}
+        />
+      </div>
       <Card>
-        <dl className="grid grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-[auto_1fr]">
-          <dt className="text-sm text-muted">Email</dt>
-          <dd className="break-all">{client.email}</dd>
-          <dt className="text-sm text-muted">Status</dt>
-          <dd className="capitalize">{client.status}</dd>
-          <dt className="text-sm text-muted">Added</dt>
-          <dd>{client.createdAt.toLocaleDateString()}</dd>
-        </dl>
+        <DetailList>
+          <Detail label="Email">{client.email}</Detail>
+          <Detail label="Added">{client.createdAt.toLocaleDateString()}</Detail>
+        </DetailList>
       </Card>
-      <section aria-label="Requests" className="flex flex-col gap-3">
-        <h2 className="text-xl font-bold">Requests</h2>
+      <Section title="Requests">
         {!requestsResult.ok ? (
           <ErrorMessage message="We couldn't load this client's requests. Please refresh the page." />
         ) : requests.length === 0 ? (
@@ -69,7 +68,7 @@ export default async function Page({
             ))}
           </ul>
         )}
-      </section>
-    </div>
+      </Section>
+    </PageContainer>
   );
 }

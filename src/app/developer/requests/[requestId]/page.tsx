@@ -1,6 +1,7 @@
 import { Role } from "@/src/types/role";
 import { notFound, redirect } from "next/navigation";
 import { ErrorMessage } from "@/src/components/ui/error-message";
+import { PageContainer } from "@/src/components/ui/page-container";
 import { requireDeveloperId } from "@/src/lib/access-checks/require-developer-id";
 import { getRequestDetails } from "@/src/lib/data/get-request-details";
 import { getClientForDeveloper } from "@/src/lib/data/get-client-for-developer";
@@ -22,9 +23,9 @@ export default async function Page({
   const requestResult = await getRequestDetails(requestId);
   if (!requestResult.ok) {
     return (
-      <div className="mx-auto w-full max-w-3xl px-4 py-8">
+      <PageContainer>
         <ErrorMessage message="We couldn't load this request. Please refresh the page." />
-      </div>
+      </PageContainer>
     );
   }
 

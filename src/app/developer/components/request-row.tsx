@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { EmptyState } from "@/src/components/ui/empty-state";
 import { ErrorMessage } from "@/src/components/ui/error-message";
+import { Section } from "@/src/components/ui/section";
 import { RequestCard } from "@/src/components/features/request-card";
 import { requestStatusLabel } from "@/src/lib/data/request-status-label";
 import { statusGroups, type RequestGroup, type WorkRequest } from "@/src/types/work-request";
@@ -35,18 +36,18 @@ export function RequestRow({
     ) ?? [];
 
   return (
-    <section aria-label={title} className="flex flex-col gap-3">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-xl font-bold">{title}</h2>
+    <Section
+      title={title}
+      aside={
         <div className="flex items-center gap-2">
-          <label htmlFor={filterId} className="text-sm font-medium">
+          <label htmlFor={filterId} className="text-sm text-muted">
             Filter by status
           </label>
           <select
             id={filterId}
             value={selectedStatus}
             onChange={(event) => setSelectedStatus(event.target.value)}
-            className="w-auto"
+            className="w-auto text-sm"
           >
             <option value="all">All statuses</option>
             {statusGroups[group].map((status) => (
@@ -56,7 +57,8 @@ export function RequestRow({
             ))}
           </select>
         </div>
-      </div>
+      }
+    >
       {requests === null ? (
         <ErrorMessage message="We couldn't load these requests. Please refresh the page." />
       ) : filteredRequests.length === 0 ? (
@@ -69,9 +71,9 @@ export function RequestRow({
           }
         />
       ) : (
-        <ul className="flex snap-x snap-mandatory gap-4 overflow-x-auto p-1 pb-3">
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {filteredRequests.map((request) => (
-            <li key={request.id} className="w-64 shrink-0 snap-start">
+            <li key={request.id}>
               <RequestCard
                 request={request}
                 clientName={clientNames[request.clientId]}
@@ -80,6 +82,6 @@ export function RequestRow({
           ))}
         </ul>
       )}
-    </section>
+    </Section>
   );
 }

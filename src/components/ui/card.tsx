@@ -3,5 +3,9 @@ interface CardProps {
 }
 
 export function Card({ children }: CardProps) {
-  return <div className="rounded-xl border border-border bg-surface p-4">{children}</div>;
+  return (
+    <div className="min-w-0 rounded-xl border border-border bg-surface p-5">
+      {children}
+    </div>
+  );
 }

@@ -46,10 +46,10 @@ export function CommentForm({ workRequestId }: CommentFormProps) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-3">
+    <form onSubmit={handleSubmit} className="flex flex-col gap-5">
       <input type="hidden" name="workRequestId" value={workRequestId} />
       <TextArea label="Add a comment" name="text" rows={3} />
-      <div className="flex flex-col gap-1">
+      <div className="flex flex-col gap-1.5">
         <label htmlFor="comment-image" className="text-sm font-medium">
           Add a picture (optional)
         </label>
@@ -60,6 +60,7 @@ export function CommentForm({ workRequestId }: CommentFormProps) {
           accept="image/jpeg,image/png,image/webp"
           disabled={loading}
           onChange={handleImageChange}
+          className="w-full text-sm text-muted file:mr-3 file:min-h-11 file:cursor-pointer file:rounded-lg file:border file:border-field-border file:bg-surface file:px-4 file:py-2 file:font-medium file:text-foreground hover:file:border-primary hover:file:text-primary"
         />
         <p className="text-sm text-muted">
           JPEG, PNG, or WebP. Maximum {MAX_IMAGE_SIZE_MB} MB.

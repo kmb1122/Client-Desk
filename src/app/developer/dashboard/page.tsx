@@ -8,6 +8,8 @@ import {
   sortPastRequests,
 } from "@/src/lib/data/sort-work-requests";
 import { RequestRow } from "@/src/app/developer/components/request-row";
+import { PageContainer } from "@/src/components/ui/page-container";
+import { PageHeader } from "@/src/components/ui/page-header";
 import type { WorkRequest } from "@/src/types/work-request";
 
 type RequestWithId = WorkRequest & { id: string };
@@ -50,11 +52,11 @@ export default async function Page() {
     : null;
 
   return (
-    <div className="mx-auto flex w-full max-w-5xl flex-col gap-8 px-4 py-8">
-      <div>
-        <h1 className="text-2xl font-bold">Developer Dashboard</h1>
-        <p className="text-muted">Welcome, {serverUser.email}</p>
-      </div>
+    <PageContainer size="wide">
+      <PageHeader
+        title="Developer Dashboard"
+        description={`Welcome, ${serverUser.email}`}
+      />
       <RequestRow
         title="Current Requests"
         group="current"
@@ -71,6 +73,6 @@ export default async function Page() {
         emptyTitle="No past requests"
         emptyMessage="Completed and declined requests will appear here."
       />
-    </div>
+    </PageContainer>
   );
 }

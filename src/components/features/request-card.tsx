@@ -1,6 +1,6 @@
 import Link from "next/link";
+import { RequestStatusBadge } from "@/src/components/features/request-status-badge";
 import { Card } from "@/src/components/ui/card";
-import { requestStatusLabel } from "@/src/lib/data/request-status-label";
 import type { WorkRequest } from "@/src/types/work-request";
 
 interface RequestCardProps {
@@ -15,16 +15,20 @@ export function RequestCard({ request, clientName }: RequestCardProps) {
       href={`/developer/requests/${request.id}`}
       prefetch={false}
       // grid stretches the Card to the link's full height, so cards in a row match the tallest one
-      className="grid h-full rounded-xl outline-none hover:ring-2 hover:ring-primary focus-visible:ring-2 focus-visible:ring-primary"
+      className="grid h-full rounded-xl transition-shadow hover:ring-2 hover:ring-primary"
     >
       <Card>
-        <div className="flex flex-col gap-1">
-          <p className="font-medium">{request.title}</p>
-          {clientName && <p className="text-sm text-muted">{clientName}</p>}
-          <p className="text-sm">{requestStatusLabel(request.status)}</p>
-          <p className="text-sm text-muted">
-            Submitted {request.submittedAt.toLocaleDateString()}
-          </p>
+        <div className="flex h-full flex-col gap-1">
+          <p className="font-medium wrap-anywhere">{request.title}</p>
+          {clientName && (
+            <p className="text-sm wrap-anywhere text-muted">{clientName}</p>
+          )}
+          <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-3">
+            <RequestStatusBadge status={request.status} />
+            <p className="text-sm text-muted">
+              Submitted {request.submittedAt.toLocaleDateString()}
+            </p>
+          </div>
         </div>
       </Card>
     </Link>

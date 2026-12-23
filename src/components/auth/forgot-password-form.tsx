@@ -4,6 +4,7 @@ import { useState } from "react";
 import { requestPasswordReset } from "@/src/lib/auth/password-reset";
 import { Button } from "@/src/components/ui/button";
 import { ErrorMessage } from "@/src/components/ui/error-message";
+import { SuccessMessage } from "@/src/components/ui/success-message";
 import { TextField } from "@/src/components/ui/text-field";
 
 export function ForgotPasswordForm() {
@@ -28,19 +29,21 @@ export function ForgotPasswordForm() {
 
   if (isSent) {
     return (
-      <p role="status">
+      <SuccessMessage>
         If an account exists for that email, we&apos;ve sent a link to reset your
         password. Check your spam folder if you don&apos;t see it.
-      </p>
+      </SuccessMessage>
     );
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-      <p>Enter your email and we&apos;ll send you a link to reset your password.</p>
+    <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+      <p className="text-muted">
+        Enter your email and we&apos;ll send you a link to reset your password.
+      </p>
       <TextField label="Email" name="email" type="email" required />
       <ErrorMessage message={error} />
-      <Button type="submit" disabled={loading}>
+      <Button type="submit" fullWidth disabled={loading}>
         {loading ? "Sending..." : "Send Reset Link"}
       </Button>
     </form>

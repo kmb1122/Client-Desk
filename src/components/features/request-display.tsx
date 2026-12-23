@@ -1,9 +1,15 @@
-import Link from "next/link";
 import { Role } from "@/src/types/role";
 import { Client } from "@/src/types/client";
 import { WorkRequestStatus, type WorkRequest } from "@/src/types/work-request";
 import { Card } from "@/src/components/ui/card";
-import { requestStatusLabel } from "@/src/lib/data/request-status-label";
+import { BackLink } from "@/src/components/ui/back-link";
+import { Detail, DetailList } from "@/src/components/ui/detail-list";
+import { PageContainer } from "@/src/components/ui/page-container";
+import { PageHeader } from "@/src/components/ui/page-header";
+import { Section } from "@/src/components/ui/section";
+import { TextLink } from "@/src/components/ui/text-link";
+import { RequestProgress } from "@/src/components/features/request-progress";
+import { RequestStatusBadge } from "@/src/components/features/request-status-badge";
 import { RequestActions } from "@/src/components/features/request-actions";
 import { RequestComments } from "@/src/components/features/request-comments";
 
@@ -38,86 +44,78 @@ export default function RequestDisplay({ role, request, client }: RequestDisplay
   }
 
   return (
-    <div className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-4 py-8">
-      <Link
-        href={dashboardLink}
-        prefetch={false}
-        className="w-fit text-sm hover:text-primary"
-      >
-        ← Back to dashboard
-      </Link>
-      <h1 className="text-2xl font-bold">{request.title}</h1>
+    <PageContainer>
+      <div className="flex flex-col gap-4">
+        <BackLink href={dashboardLink}>Back to dashboard</BackLink>
+        <PageHeader
+          title={request.title}
+          aside={<RequestStatusBadge status={request.status} />}
+        />
+      </div>
       <Card>
-        <dl className="grid grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-[auto_1fr]">
-          { role === Role.Developer && (
-            <>
-              <dt className="text-sm text-muted">Client</dt>
-              <dd>
+        <div className="flex flex-col gap-5">
+          <RequestProgress status={request.status} />
+          <DetailList>
+            {role === Role.Developer && (
+              <Detail label="Client">
                 {client ? (
-                  <Link
-                    href={`/developer/clients/${client.authUserId}`}
-                    prefetch={false}
-                    className="hover:text-primary"
-                  >
+                  <TextLink href={`/developer/clients/${client.authUserId}`}>
                     {client.name}
-                  </Link>
+                  </TextLink>
                 ) : (
                   "Unknown client"
                 )}
-              </dd>
-            </>
-          )}
-          <dt className="text-sm text-muted">Status</dt>
-          <dd>{requestStatusLabel(request.status)}</dd>
-          <dt className="text-sm text-muted">Submitted</dt>
-          <dd>{request.submittedAt.toLocaleDateString()}</dd>
-        </dl>
+              </Detail>
+            )}
+            <Detail label="Submitted">
+              {request.submittedAt.toLocaleDateString()}
+            </Detail>
+          </DetailList>
+        </div>
       </Card>
-      <section aria-label="Request description" className="flex flex-col gap-2">
-        <h2 className="text-xl font-bold">Description</h2>
+      <Section title="Description" label="Request description">
         <Card>
-          <p className="whitespace-pre-wrap wrap-break-word">
+          <p className="whitespace-pre-wrap wrap-anywhere">
             {request.description}
           </p>
         </Card>
-      </section>
+      </Section>
       {request.proposal && (
-        <section aria-label="Proposal" className="flex flex-col gap-2">
-          <h2 className="text-xl font-bold">Proposal</h2>
+        <Section title="Proposal">
           <Card>
-            <div className="flex flex-col gap-4">
-              <p className="whitespace-pre-wrap wrap-break-word">
+            <div className="flex flex-col gap-5">
+              <p className="whitespace-pre-wrap wrap-anywhere">
                 {request.proposal.description}
               </p>
-              <dl className="grid grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-[auto_1fr]">
-                <dt className="text-sm text-muted">Price</dt>
-                <dd>{priceFormat.format(request.proposal.priceCents / 100)}</dd>
-                <dt className="text-sm text-muted">Estimated completion</dt>
-                <dd>{formatCalendarDate(request.proposal.estimatedCompletionDate)}</dd>
-              </dl>
+              <DetailList>
+                <Detail label="Price">
+                  {priceFormat.format(request.proposal.priceCents / 100)}
+                </Detail>
+                <Detail label="Estimated completion">
+                  {formatCalendarDate(request.proposal.estimatedCompletionDate)}
+                </Detail>
+              </DetailList>
             </div>
           </Card>
-        </section>
+        </Section>
       )}
       {request.status === WorkRequestStatus.ChangeRequested && request.changeRequestNote && (
-        <section aria-label="Requested changes" className="flex flex-col gap-2">
-          <h2 className="text-xl font-bold">Requested Changes</h2>
+        <Section title="Requested Changes">
           <Card>
-            <p className="whitespace-pre-wrap wrap-break-word">
+            <p className="whitespace-pre-wrap wrap-anywhere">
               {request.changeRequestNote}
             </p>
           </Card>
-        </section>
+        </Section>
       )}
       {request.status === WorkRequestStatus.Declined && request.declineReason && (
-        <section aria-label="Reason for declining" className="flex flex-col gap-2">
-          <h2 className="text-xl font-bold">Reason for Declining</h2>
+        <Section title="Reason for Declining">
           <Card>
-            <p className="whitespace-pre-wrap wrap-break-word">
+            <p className="whitespace-pre-wrap wrap-anywhere">
               {request.declineReason}
             </p>
           </Card>
-        </section>
+        </Section>
       )}
       <RequestActions
         role={role}
@@ -126,6 +124,6 @@ export default function RequestDisplay({ role, request, client }: RequestDisplay
         proposal={request.proposal}
       />
       <RequestComments workRequestId={request.id} />
-    </div>
+    </PageContainer>
   );
 }

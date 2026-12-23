@@ -1,10 +1,12 @@
 "use client"
 
 import { useState } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { signIn, signOut } from "@/src/lib/auth/sign-in-out";
 import { Button } from "@/src/components/ui/button";
+import { ErrorMessage } from "@/src/components/ui/error-message";
+import { TextField } from "@/src/components/ui/text-field";
+import { TextLink } from "@/src/components/ui/text-link";
 import type { ServerUser } from "@/src/types/server-user";
 import { Role } from "@/src/types/role";
 
@@ -81,59 +83,34 @@ export default function AuthForm({ serverUser }: AuthFormProps) {
     router.push('/auth/login');
   }
 
+  if (serverUser) {
+    return (
+      <div className="flex flex-col gap-4">
+        <p className="wrap-anywhere">
+          Signed in as <span className="font-medium">{serverUser.email}</span>
+        </p>
+        <ErrorMessage message={error} />
+        <Button fullWidth onClick={() => router.push(`/${serverUser.role}/dashboard`)}>
+          Continue to Dashboard
+        </Button>
+        <Button variant="secondary" fullWidth onClick={handleSignOut} disabled={loading}>
+          {loading ? "Signing Out..." : "Sign Out"}
+        </Button>
+      </div>
+    );
+  }
+
   return (
-    <div>
-      {error && <div className="text-error">{error}</div>}
-      {serverUser ? (
-        <div className="flex flex-col justify-center items-center gap-2">
-          Signed in as {serverUser.email}
-          <Button type="button" onClick={() => router.push(`/${serverUser.role}/dashboard`)}>
-            Continue to Dashboard
-          </Button>
-          <div>
-            or
-          </div>
-          <Button type="button" onClick={handleSignOut} disabled={loading}>
-            {loading ? "Signing Out..." : "Sign Out"}
-          </Button>
-        </div>
-      ) : (
-        <form
-          onSubmit={handleSignIn}
-          className="grid grid-cols-4 gap-2 w-fit"
-        >
-          <label htmlFor="email">
-            Email:
-          </label>
-          <input
-            type="email"
-            id="email"
-            name="email"
-            required
-            className="col-span-3"
-          />
-          <label htmlFor="password">
-            Password:
-          </label>
-          <input
-            type="password"
-            id="password"
-            name="password"
-            required
-            className="col-span-3"
-          />
-          <div className="col-span-4 flex justify-center">
-            <Button type="submit" disabled={loading}>
-              {loading ? "Signing In..." : "Sign In"}
-            </Button>
-          </div>
-          <div className="col-span-4 flex justify-center">
-            <Link href="/auth/forgot-password" className="text-sm hover:text-primary">
-              Forgot password?
-            </Link>
-          </div>
-        </form>
-      )}
-    </div>
+    <form onSubmit={handleSignIn} className="flex flex-col gap-5">
+      <TextField label="Email" name="email" type="email" required />
+      <TextField label="Password" name="password" type="password" required />
+      <ErrorMessage message={error} />
+      <Button type="submit" fullWidth disabled={loading}>
+        {loading ? "Signing In..." : "Sign In"}
+      </Button>
+      <p className="text-center text-sm">
+        <TextLink href="/auth/forgot-password">Forgot password?</TextLink>
+      </p>
+    </form>
   );
 }

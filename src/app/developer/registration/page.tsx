@@ -4,7 +4,10 @@ import { Button } from "@/src/components/ui/button";
 import { registerDeveloper } from "@/src/lib/actions/developer-registration";
 import { useState } from "react";
 import { ErrorMessage } from "@/src/components/ui/error-message";
+import { SuccessMessage } from "@/src/components/ui/success-message";
 import { TextField } from "@/src/components/ui/text-field";
+import { TextLink } from "@/src/components/ui/text-link";
+import { AuthShell } from "@/src/components/auth/auth-shell";
 
 export default function Page() {
   const [loading, setLoading] = useState(false);
@@ -38,38 +41,43 @@ export default function Page() {
   };
 
   return (
-    <div className="flex flex-col gap-4 items-center justify-center min-h-dvh">
-      <h1 className="text-2xl font-bold">Developer Registration</h1>
+    <AuthShell
+      title="Developer Registration"
+      description={
+        success ? undefined : "Create an account to manage your client requests."
+      }
+      footer={
+        success ? undefined : (
+          <p>
+            Already have an account?{" "}
+            <TextLink href="/auth/login">Sign in</TextLink>
+          </p>
+        )
+      }
+    >
       {success ? (
         <>
-          <p className="text-success">{success}</p>
-          <Button href="/auth/login">Login</Button>
+          <SuccessMessage>{success}</SuccessMessage>
+          <Button href="/auth/login" fullWidth>
+            Go to Sign In
+          </Button>
         </>
       ) : (
-        <>
-          <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-            <TextField label="Full Name" name="name" type="text" required />
-            <TextField label="Email" name="email" type="email" required />
-            <TextField
-              label="Password"
-              name="password"
-              type="password"
-              required
-            />
-            <div className="flex justify-center">
-              <Button type="submit" disabled={loading}>
-                {loading ? "Registering..." : "Register"}
-              </Button>
-            </div>
-          </form>
-        </>
-      )}
-      {error && (
-        <>
+        <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+          <TextField label="Full Name" name="name" type="text" required />
+          <TextField label="Email" name="email" type="email" required />
+          <TextField
+            label="Password"
+            name="password"
+            type="password"
+            required
+          />
           <ErrorMessage message={error} />
-          <p>Please try again.</p>
-        </>
+          <Button type="submit" fullWidth disabled={loading}>
+            {loading ? "Registering..." : "Register"}
+          </Button>
+        </form>
       )}
-    </div>
+    </AuthShell>
   );
 }

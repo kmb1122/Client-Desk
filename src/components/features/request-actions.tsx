@@ -12,6 +12,7 @@ import {
 import { Button } from "@/src/components/ui/button";
 import { Card } from "@/src/components/ui/card";
 import { ErrorMessage } from "@/src/components/ui/error-message";
+import { Section } from "@/src/components/ui/section";
 import { TextArea } from "@/src/components/ui/text-area";
 import { TextField } from "@/src/components/ui/text-field";
 import type { ActionResult } from "@/src/types/action-result";
@@ -27,6 +28,8 @@ interface RequestActionsProps {
 
 interface RequestAction {
   label: string;
+  // set for actions that turn the work down, so confirming looks different
+  isDanger?: boolean;
   // what the user fills in or confirms before the action runs
   content: React.ReactNode;
   run: (formData: FormData) => Promise<ActionResult<WorkRequestStatus>>;
@@ -78,6 +81,7 @@ function getActions({
           },
           {
             label: "Decline Request",
+            isDanger: true,
             content: (
               <TextArea label="Reason for declining" name="reason" required />
             ),
@@ -167,23 +171,30 @@ export function RequestActions(props: RequestActionsProps) {
   }
 
   return (
-    <section aria-label="Next step" className="flex flex-col gap-3">
-      <h2 className="text-xl font-bold">Next Step</h2>
+    <Section title="Next Step">
       {openAction ? (
         <Card>
           <form
             key={openAction.label}
             onSubmit={handleSubmit}
-            className="flex flex-col gap-4"
+            className="flex flex-col gap-5"
           >
             <h3 className="font-medium">{openAction.label}</h3>
             {openAction.content}
             <ErrorMessage message={error} />
             <div className="flex flex-wrap gap-3">
-              <Button type="submit" disabled={loading}>
+              <Button
+                type="submit"
+                variant={openAction.isDanger ? "danger" : "primary"}
+                disabled={loading}
+              >
                 {loading ? "Saving..." : openAction.label}
               </Button>
-              <Button onClick={() => toggleAction(null)} disabled={loading}>
+              <Button
+                variant="secondary"
+                onClick={() => toggleAction(null)}
+                disabled={loading}
+              >
                 Cancel
               </Button>
             </div>
@@ -191,13 +202,18 @@ export function RequestActions(props: RequestActionsProps) {
         </Card>
       ) : (
         <div className="flex flex-wrap gap-3">
-          {actions.map((action) => (
-            <Button key={action.label} onClick={() => toggleAction(action.label)}>
+          {/* the first action moves the request forward, so it stands out */}
+          {actions.map((action, index) => (
+            <Button
+              key={action.label}
+              variant={index === 0 ? "primary" : "secondary"}
+              onClick={() => toggleAction(action.label)}
+            >
               {action.label}
             </Button>
           ))}
         </div>
       )}
-    </section>
+    </Section>
   );
 }

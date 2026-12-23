@@ -1,6 +1,9 @@
 import { redirect } from "next/navigation";
 import { EmptyState } from "@/src/components/ui/empty-state";
 import { ErrorMessage } from "@/src/components/ui/error-message";
+import { PageContainer } from "@/src/components/ui/page-container";
+import { PageHeader } from "@/src/components/ui/page-header";
+import { Section } from "@/src/components/ui/section";
 import WorkRequestButton from "@/src/app/client/components/work-request-button";
 import { requireClientId } from "@/src/lib/access-checks/require-client-id";
 import { getClientWorkRequests } from "@/src/lib/data/get-client-work-requests";
@@ -73,41 +76,50 @@ export default async function Page() {
   }
 
   return (
-    <div className="flex flex-col items-center gap-4 px-4 py-8">
-      <h1 className="text-2xl font-bold">Client Dashboard</h1>
-      <div>Welcome, {clientContact?.name ?? "Client"}</div>
+    <PageContainer>
+      <PageHeader
+        title="Client Dashboard"
+        description={`Welcome, ${clientContact?.name ?? "Client"}`}
+      />
 
       <WorkRequestButton />
 
-      {workRequests === null ? (
-        <ErrorMessage message="We couldn't load your requests. Please refresh the page." />
-      ) : workRequests.length === 0 ? (
-        <EmptyState
-          title="No requests yet"
-          message="Requests you submit will appear here."
-        />
-      ) : (
-        <div className="mt-10 w-full max-w-4xl">
-          <div className="flex justify-between">
-            <h1 className="text-2xl font-bold mb-4">Your Work Requests</h1>
-            <p className="text-lg">
-              Developer: <span className="font-bold">{developerName}</span>
+      <Section
+        title="Your Work Requests"
+        aside={
+          developerName && (
+            <p className="text-sm text-muted">
+              Developer:{" "}
+              <span className="font-medium text-foreground">{developerName}</span>
             </p>
-          </div>
-          {workRequests.map((request) => (
-            <WorkRequestAccordion
-              key={request.id}
-              request={{
-                id: request.id,
-                title: request.title,
-                description: request.description,
-                status: request.status,
-                submittedAt: request.submittedAt.toISOString(),
-              }}
-            />
-          ))}
-        </div>
-      )}
-    </div>
+          )
+        }
+      >
+        {workRequests === null ? (
+          <ErrorMessage message="We couldn't load your requests. Please refresh the page." />
+        ) : workRequests.length === 0 ? (
+          <EmptyState
+            title="No requests yet"
+            message="Requests you submit will appear here."
+          />
+        ) : (
+          <ul className="flex flex-col gap-3">
+            {workRequests.map((request) => (
+              <li key={request.id}>
+                <WorkRequestAccordion
+                  request={{
+                    id: request.id,
+                    title: request.title,
+                    description: request.description,
+                    status: request.status,
+                    submittedAt: request.submittedAt.toISOString(),
+                  }}
+                />
+              </li>
+            ))}
+          </ul>
+        )}
+      </Section>
+    </PageContainer>
   );
 }

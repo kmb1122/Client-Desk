@@ -1,46 +1,13 @@
-import Link from "next/link";
-import { SignOutButton } from "@/src/components/auth/sign-out-button";
-import Image from "next/image";
+import { AppNavbar } from "@/src/components/features/app-navbar";
+
+const links = [
+  { href: "/developer/dashboard", label: "Dashboard" },
+  { href: "/developer/clients", label: "Clients" },
+  { href: "/developer/create-client-account", label: "Create Client Account" },
+];
 
 export function DeveloperNavbar() {
   return (
-    <header className="border-b border-border bg-surface">
-      <nav
-        aria-label="Developer"
-        className="flex flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6"
-      >
-        <Link href="/developer/dashboard" prefetch={false} aria-label="ClientDesk">
-          <picture>
-            <source
-              srcSet="/darklogo.png"
-              media="(prefers-color-scheme: dark)"
-            />
-            <Image
-              src="/lightlogo.png"
-              alt="ClientDesk"
-              width={160}
-              height={48}
-              className="h-12 w-auto"
-            />
-          </picture>
-        </Link>
-        <div className="flex flex-wrap items-center gap-4">
-          <Link href="/developer/dashboard" prefetch={false} className="hover:text-primary">
-            Dashboard
-          </Link>
-          <Link href="/developer/clients" prefetch={false} className="hover:text-primary">
-            Clients
-          </Link>
-          <Link
-            href="/developer/create-client-account"
-            prefetch={false}
-            className="hover:text-primary"
-          >
-            Create Client Account
-          </Link>
-          <SignOutButton />
-        </div>
-      </nav>
-    </header>
+    <AppNavbar label="Developer" homeHref="/developer/dashboard" links={links} />
   );
 }

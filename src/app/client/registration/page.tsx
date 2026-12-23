@@ -1,5 +1,6 @@
 import { ClientRegistrationForm } from "@/src/app/client/components/client-registration-form";
-import { EmptyState } from "@/src/components/ui/empty-state";
+import { AuthShell } from "@/src/components/auth/auth-shell";
+import { TextLink } from "@/src/components/ui/text-link";
 import { getClientInvitation } from "@/src/lib/data/get-client-invitation";
 
 type PageProps = {
@@ -15,14 +16,15 @@ export default async function Page({ searchParams }: PageProps) {
 
   if (!invitation) {
     return (
-      <main className="flex min-h-dvh items-center justify-center px-6 py-10">
-        <section className="w-full max-w-md rounded-xl border-2 border-foreground p-6">
-          <EmptyState
-            title="Registration Link Unavailable"
-            message="This link is invalid, expired, or already used. Please contact your developer for a new invitation."
-          />
-        </section>
-      </main>
+      <AuthShell
+        title="Registration Link Unavailable"
+        description="This link is invalid, expired, or already used. Please contact your developer for a new invitation."
+        footer={
+          <p>
+            Already registered? <TextLink href="/auth/login">Sign in</TextLink>
+          </p>
+        }
+      />
     );
   }
 

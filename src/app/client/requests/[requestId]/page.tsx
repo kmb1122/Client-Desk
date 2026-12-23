@@ -4,6 +4,7 @@ import { getRequestDetails } from "@/src/lib/data/get-request-details";
 import { Role } from "@/src/types/role";
 import RequestDisplay from "@/src/components/features/request-display";
 import { ErrorMessage } from "@/src/components/ui/error-message";
+import { PageContainer } from "@/src/components/ui/page-container";
 
 
 export default async function Page({
@@ -38,9 +39,9 @@ export default async function Page({
 
   if (error || !requestResult) {
     return (
-      <div className="mx-auto w-full max-w-3xl px-4 py-8">
+      <PageContainer>
         <ErrorMessage message="We couldn't load this request. Please refresh the page." />
-      </div>
+      </PageContainer>
     );
   }
 

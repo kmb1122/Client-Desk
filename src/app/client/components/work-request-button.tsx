@@ -2,6 +2,7 @@
 import WorkRequest from "./work-request";
 import { useState } from "react";
 import { Button } from "@/src/components/ui/button";
+import { SuccessMessage } from "@/src/components/ui/success-message";
 
 export default function WorkRequestButton() {
   const [showForm, setShowForm] = useState(false);
@@ -29,9 +30,7 @@ export default function WorkRequestButton() {
         />
       )}
       {isSubmitted && (
-        <p role="status" className="text-success">
-          Your work request was submitted.
-        </p>
+        <SuccessMessage>Your work request was submitted.</SuccessMessage>
       )}
     </>
   );
