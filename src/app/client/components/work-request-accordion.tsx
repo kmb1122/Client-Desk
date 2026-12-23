@@ -24,7 +24,7 @@ export default function WorkRequestAccordion({
     <div className="bg-background border-foreground border-2 p-4 rounded-lg mb-4 text-foreground flex justify-between items-start text-left">
       <div className="flex min-w-0 flex-col w-full">
         <div className="flex justify-between items-center">
-          <Link href={`/client/requests/${request.id}`} className="hover:underline">
+          <Link href={`/client/requests/${request.id}`} prefetch={false} className="hover:underline">
             <h2 className="text-xl font-bold">{request.title}</h2>
           </Link>
           <button

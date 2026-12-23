@@ -28,6 +28,7 @@ export default async function Page() {
             <li key={client.authUserId}>
               <Link
                 href={`/developer/clients/${client.authUserId}`}
+                prefetch={false}
                 className="block rounded-xl hover:ring-2 hover:ring-primary"
               >
                 <Card>

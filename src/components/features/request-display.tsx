@@ -41,6 +41,7 @@ export default function RequestDisplay({ role, request, client }: RequestDisplay
     <div className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-4 py-8">
       <Link
         href={dashboardLink}
+        prefetch={false}
         className="w-fit text-sm hover:text-primary"
       >
         ← Back to dashboard
@@ -55,6 +56,7 @@ export default function RequestDisplay({ role, request, client }: RequestDisplay
                 {client ? (
                   <Link
                     href={`/developer/clients/${client.authUserId}`}
+                    prefetch={false}
                     className="hover:text-primary"
                   >
                     {client.name}

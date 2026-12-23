@@ -18,8 +18,10 @@ export function Button({
   const className =
     "px-4 py-2 bg-background text-foreground border border-foreground rounded-lg w-fit hover:scale-105 transition-transform";
   if (href) {
+    // Prefetching dynamic (no-store) routes makes no-store pages ineligible for
+    // the browser's back/forward cache, so links to them opt out.
     return (
-      <Link href={href} className={className}>
+      <Link href={href} prefetch={false} className={className}>
         {children}
       </Link>
     );

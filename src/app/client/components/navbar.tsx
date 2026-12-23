@@ -9,7 +9,7 @@ export function ClientNavbar() {
         aria-label="Client"
         className="flex flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6"
       >
-        <Link href="/client/dashboard" aria-label="ClientDesk">
+        <Link href="/client/dashboard" prefetch={false} aria-label="ClientDesk">
           <picture>
             <source
               srcSet="/darklogo.png"
@@ -25,7 +25,7 @@ export function ClientNavbar() {
           </picture>
         </Link>
         <div className="flex flex-wrap items-center gap-4">
-          <Link href="/client/dashboard" className="hover:text-primary">
+          <Link href="/client/dashboard" prefetch={false} className="hover:text-primary">
             Dashboard
           </Link>
           <SignOutButton />

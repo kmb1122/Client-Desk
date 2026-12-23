@@ -35,6 +35,7 @@ export default async function Page({
     <div className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-4 py-8">
       <Link
         href="/developer/clients"
+        prefetch={false}
         className="w-fit text-sm hover:text-primary"
       >
         ← Back to clients
