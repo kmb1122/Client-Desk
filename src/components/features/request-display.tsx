@@ -11,6 +11,7 @@ import { TextLink } from "@/src/components/ui/text-link";
 import { RequestProgress } from "@/src/components/features/request-progress";
 import { RequestStatusBadge } from "@/src/components/features/request-status-badge";
 import { RequestActions } from "@/src/components/features/request-actions";
+import { RequestPayment } from "@/src/components/features/request-payment";
 import { RequestComments } from "@/src/components/features/request-comments";
 
 const priceFormat = new Intl.NumberFormat("en-US", {
@@ -123,6 +124,7 @@ export default function RequestDisplay({ role, request, client }: RequestDisplay
         status={request.status}
         proposal={request.proposal}
       />
+      <RequestPayment role={role} request={request} />
       <RequestComments workRequestId={request.id} />
     </PageContainer>
   );

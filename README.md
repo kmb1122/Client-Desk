@@ -58,6 +58,7 @@ flowchart LR
 - **Proposals** with a scope, price, and completion date that the client can approve or send back with changes
 - **Progress tracking** from request to completion, visible to both sides
 - **Comments with image attachments** on every request
+- **Card payments** through Stripe Checkout once work is completed (sandbox only, so no real money moves)
 - **Light and dark themes** that follow the system setting
 
 ## Tech Stack
@@ -70,6 +71,7 @@ flowchart LR
 | Authentication | Firebase Authentication |
 | Database | Cloud Firestore |
 | Images | Cloudinary |
+| Payments | Stripe Checkout (sandbox) |
 | Validation | Zod |
 | Hosting | Vercel |
 
@@ -152,9 +154,21 @@ FIREBASE_PRIVATE_KEY=
 CLOUDINARY_CLOUD_NAME=
 CLOUDINARY_API_KEY=
 CLOUDINARY_API_SECRET=
+
+# Stripe sandbox (server only)
+STRIPE_SECRET_KEY=
+STRIPE_WEBHOOK_SECRET=
 ```
 
-**4. Create the guest accounts (optional)**
+**4. Set up Stripe payments (optional)**
+
+Copy the secret key from a [Stripe](https://dashboard.stripe.com/) sandbox into `STRIPE_SECRET_KEY`. Live keys are refused.
+
+Payments are confirmed when the client returns from Stripe. To also confirm them if the client closes the page early, add a webhook for `checkout.session.completed` that points to `/api/stripe/webhook` on your deployed site, and copy its signing secret into `STRIPE_WEBHOOK_SECRET`.
+
+Pay with the test card `4242 4242 4242 4242`, any future date, and any security code.
+
+**5. Create the guest accounts (optional)**
 
 This adds the guest developer, the guest client, and some sample requests to your Firebase project. Run it again at any time to reset the sample requests.
 
@@ -162,7 +176,7 @@ This adds the guest developer, the guest client, and some sample requests to you
 npm run seed:guests
 ```
 
-**5. Start the app**
+**6. Start the app**
 
 ```bash
 npm run dev
@@ -185,6 +199,7 @@ Open [http://localhost:3000](http://localhost:3000) and register as a developer.
 - Comments can't be edited or deleted.
 - Guests share the same two accounts, so they see each other's changes. Guests can't add pictures to comments, and guest developers can't invite clients.
 - Prices are in US dollars only.
+- Payments run in the Stripe sandbox and all go to one Stripe account. Refunds aren't handled in the app.
 - There are no automated tests yet.
 
 ## Future Improvements
@@ -192,4 +207,4 @@ Open [http://localhost:3000](http://localhost:3000) and register as a developer.
 - Send invitations by email from the app
 - Live comments and notifications
 - Automated tests using the Firebase Emulator
-- Online payments
+- Payments to each developer's own account with Stripe Connect

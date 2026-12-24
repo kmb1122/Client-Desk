@@ -32,6 +32,14 @@ export type Proposal = {
   estimatedCompletionDate: string;
 };
 
+export type Payment = {
+  // the Stripe Checkout session that was paid
+  sessionId: string;
+  amountCents: number;
+  // an ISO string, so requests can still be passed to client components
+  paidAt: string;
+};
+
 export type WorkRequest = {
   developerId: string;
   clientId: string;
@@ -42,6 +50,10 @@ export type WorkRequest = {
   // the client's note from the last time they asked for changes
   changeRequestNote?: string;
   declineReason?: string;
+  // the latest Stripe Checkout session, whether or not it was paid
+  checkoutSessionId?: string;
+  // set once the client has paid
+  payment?: Payment;
   submittedAt: Date;
   updatedAt: Date;
 };
