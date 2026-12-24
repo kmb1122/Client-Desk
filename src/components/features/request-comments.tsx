@@ -1,3 +1,5 @@
+import { getServerUser } from "@/src/lib/auth/auth-server";
+import { isGuest } from "@/src/lib/auth/guest";
 import { getCommentsForRequest } from "@/src/lib/data/get-comments-for-request";
 import { CommentForm } from "@/src/components/features/comment-form";
 import { Card } from "@/src/components/ui/card";
@@ -11,7 +13,10 @@ interface RequestCommentsProps {
 }
 
 export async function RequestComments({ workRequestId }: RequestCommentsProps) {
-  const result = await getCommentsForRequest(workRequestId);
+  const [result, user] = await Promise.all([
+    getCommentsForRequest(workRequestId),
+    getServerUser(),
+  ]);
 
   return (
     <Section title="Comments">
@@ -66,7 +71,10 @@ export async function RequestComments({ workRequestId }: RequestCommentsProps) {
         </ul>
       )}
       <Card>
-        <CommentForm workRequestId={workRequestId} />
+        <CommentForm
+          workRequestId={workRequestId}
+          canAddImage={user !== null && !isGuest(user.uid)}
+        />
       </Card>
     </Section>
   );

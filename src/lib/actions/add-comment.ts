@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { adminDb } from "@/src/lib/firebase/admin";
 import { getServerUser } from "@/src/lib/auth/auth-server";
+import { isGuest } from "@/src/lib/auth/guest";
 import { requireClientId } from "@/src/lib/access-checks/require-client-id";
 import { requireDeveloperId } from "@/src/lib/access-checks/require-developer-id";
 import {
@@ -48,6 +49,10 @@ export async function addComment(
     const user = await getServerUser();
     if (!user) {
       return { ok: false, error: "You must be signed in to comment" };
+    }
+    // anyone can sign in as a guest, and every other guest would see the picture
+    if (imageFile && isGuest(user.uid)) {
+      return { ok: false, error: "Guests can't add pictures" };
     }
 
     const requestRef = adminDb

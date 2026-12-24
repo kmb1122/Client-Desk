@@ -1,6 +1,7 @@
 "use server";
 
 import { adminDb } from "@/src/lib/firebase/admin";
+import { isGuest } from "@/src/lib/auth/guest";
 import { requireDeveloperId } from "@/src/lib/access-checks/require-developer-id";
 import { createInvitationCredentials } from "@/src/lib/actions/client-invitation-server";
 import { clientAccountSchema } from "@/src/lib/validation/client-invitation";
@@ -22,6 +23,13 @@ export async function resendClientInvitation(
   }
 
   const developerId = developerResult.data;
+  // guests share an account, so an invited client's details would be visible to all of them
+  if (isGuest(developerId)) {
+    return {
+      ok: false,
+      error: "Guests can't invite clients. Create a developer account to try this",
+    };
+  }
 
   let developerName: string;
   try {

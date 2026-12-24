@@ -3,6 +3,7 @@
 import { randomBytes } from "node:crypto";
 import { FieldValue } from "firebase-admin/firestore";
 import { adminAuth, adminDb } from "@/src/lib/firebase/admin";
+import { isGuest } from "@/src/lib/auth/guest";
 import { requireDeveloperId } from "@/src/lib/access-checks/require-developer-id";
 import {
   createInvitationCredentials,
@@ -28,6 +29,13 @@ export async function createClientInvitation(
     };
   }
   const developerId = developerResult.data;
+  // guests share an account, so an invited client's details would be visible to all of them
+  if (isGuest(developerId)) {
+    return {
+      ok: false,
+      error: "Guests can't invite clients. Create a developer account to try this",
+    };
+  }
 
   const parsed = clientAccountSchema.safeParse({
     name: formData.get("name"),

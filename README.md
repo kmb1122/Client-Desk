@@ -18,6 +18,8 @@ agree on a price and date, and follow it through to completion.
 
 ### [View Live Demo →](https://client-desk-eight.vercel.app/)
 
+No account needed: choose **Sign In**, then **Guest Developer** or **Guest Client**.
+
 </div>
 
 ## Screenshots
@@ -51,6 +53,7 @@ flowchart LR
 ## Key Features
 
 - **Separate developer and client accounts**, each with its own dashboard and permissions
+- **Guest sign-in** for trying either side of the app without an account
 - **Client invitations** using single-use registration links that expire after 7 days
 - **Proposals** with a scope, price, and completion date that the client can approve or send back with changes
 - **Progress tracking** from request to completion, visible to both sides
@@ -151,7 +154,15 @@ CLOUDINARY_API_KEY=
 CLOUDINARY_API_SECRET=
 ```
 
-**4. Start the app**
+**4. Create the guest accounts (optional)**
+
+This adds the guest developer, the guest client, and some sample requests to your Firebase project. Run it again at any time to reset the sample requests.
+
+```bash
+npm run seed:guests
+```
+
+**5. Start the app**
 
 ```bash
 npm run dev
@@ -165,12 +176,14 @@ Open [http://localhost:3000](http://localhost:3000) and register as a developer.
 | `npm run build` | Creates a production build |
 | `npm run lint` | Runs ESLint |
 | `npm run typecheck` | Checks types |
+| `npm run seed:guests` | Creates the guest accounts and sample requests |
 
 ## Known Limitations
 
 - Invitations aren't emailed automatically. The developer copies the message into their own email.
 - New comments and status changes from the other person appear after a page refresh.
 - Comments can't be edited or deleted.
+- Guests share the same two accounts, so they see each other's changes. Guests can't add pictures to comments, and guest developers can't invite clients.
 - Prices are in US dollars only.
 - There are no automated tests yet.
 

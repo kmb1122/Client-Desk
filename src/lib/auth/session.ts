@@ -4,6 +4,7 @@ import { cookies } from "next/headers";
 import { adminAuth } from "@/src/lib/firebase/admin";
 import type { ActionResult } from "@/src/types/action-result";
 import { getServerUser } from "./auth-server";
+import { isGuest } from "./guest";
 
 
 export async function createSession(idToken: string): Promise<ActionResult<{ status: string }>> {
@@ -65,6 +66,11 @@ export async function deleteSession(): Promise<ActionResult<{ status: string }>>
   } catch (error) {
     console.error('Failed to delete session cookie', error);
     return { ok: false, error: (error as Error).message };
+  }
+
+  if (user && isGuest(user.uid)) {
+    // guests share an account, so revoking it would sign out every other guest
+    return { ok: true, data: { status: 'success' } };
   }
 
   if (user) {

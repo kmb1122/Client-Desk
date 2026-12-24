@@ -9,9 +9,11 @@ import { MAX_IMAGE_SIZE_MB } from "@/src/lib/validation/comment";
 
 interface CommentFormProps {
   workRequestId: string;
+  // false for guests; addComment checks this again on the server
+  canAddImage: boolean;
 }
 
-export function CommentForm({ workRequestId }: CommentFormProps) {
+export function CommentForm({ workRequestId, canAddImage }: CommentFormProps) {
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
@@ -49,23 +51,27 @@ export function CommentForm({ workRequestId }: CommentFormProps) {
     <form onSubmit={handleSubmit} className="flex flex-col gap-5">
       <input type="hidden" name="workRequestId" value={workRequestId} />
       <TextArea label="Add a comment" name="text" rows={3} />
-      <div className="flex flex-col gap-1.5">
-        <label htmlFor="comment-image" className="text-sm font-medium">
-          Add a picture (optional)
-        </label>
-        <input
-          id="comment-image"
-          type="file"
-          name="image"
-          accept="image/jpeg,image/png,image/webp"
-          disabled={loading}
-          onChange={handleImageChange}
-          className="w-full text-sm text-muted file:mr-3 file:min-h-11 file:cursor-pointer file:rounded-lg file:border file:border-field-border file:bg-surface file:px-4 file:py-2 file:font-medium file:text-foreground hover:file:border-primary hover:file:text-primary"
-        />
-        <p className="text-sm text-muted">
-          JPEG, PNG, or WebP. Maximum {MAX_IMAGE_SIZE_MB} MB.
-        </p>
-      </div>
+      {canAddImage ? (
+        <div className="flex flex-col gap-1.5">
+          <label htmlFor="comment-image" className="text-sm font-medium">
+            Add a picture (optional)
+          </label>
+          <input
+            id="comment-image"
+            type="file"
+            name="image"
+            accept="image/jpeg,image/png,image/webp"
+            disabled={loading}
+            onChange={handleImageChange}
+            className="w-full text-sm text-muted file:mr-3 file:min-h-11 file:cursor-pointer file:rounded-lg file:border file:border-field-border file:bg-surface file:px-4 file:py-2 file:font-medium file:text-foreground hover:file:border-primary hover:file:text-primary"
+          />
+          <p className="text-sm text-muted">
+            JPEG, PNG, or WebP. Maximum {MAX_IMAGE_SIZE_MB} MB.
+          </p>
+        </div>
+      ) : (
+        <p className="text-sm text-muted">Guests can&apos;t add pictures.</p>
+      )}
       <ErrorMessage message={error} />
       <Button type="submit" disabled={loading}>
         {loading ? "Posting..." : "Post Comment"}

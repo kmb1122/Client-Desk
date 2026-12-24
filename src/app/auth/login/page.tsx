@@ -1,4 +1,5 @@
 import AuthForm from "@/src/components/auth/auth-form";
+import { GuestSignIn } from "@/src/components/auth/guest-sign-in";
 import { AuthShell } from "@/src/components/auth/auth-shell";
 import { TextLink } from "@/src/components/ui/text-link";
 import { getServerUser } from "@/src/lib/auth/auth-server";
@@ -20,6 +21,7 @@ export default async function Page() {
       }
     >
       <AuthForm serverUser={serverUser} />
+      {!serverUser && <GuestSignIn />}
     </AuthShell>
   );
 }
